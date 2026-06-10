@@ -1,0 +1,79 @@
+@model CotizadorProyectos.Models.ProjectEstimateForm
+@using CotizadorProyectos.Models
+
+@{
+    ViewData["Title"] = "Nueva cotización";
+}
+
+<section class="page-heading">
+    <div>
+        <p class="eyebrow">COCOMO simplificado</p>
+        <h1>Nueva cotización</h1>
+    </div>
+    <a class="btn btn-outline-secondary" asp-action="Index">Ver historial</a>
+</section>
+
+<form asp-action="Create" class="quote-form">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <section class="form-section">
+        <h2>Proyecto</h2>
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label asp-for="ProjectName" class="form-label"></label>
+                <input asp-for="ProjectName" class="form-control" />
+                <span asp-validation-for="ProjectName" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Mode" class="form-label"></label>
+                <select asp-for="Mode" asp-items="Html.GetEnumSelectList<CocomoMode>()" class="form-select"></select>
+                <span asp-validation-for="Mode" class="text-danger"></span>
+            </div>
+            <div class="col-12">
+                <label asp-for="Description" class="form-label"></label>
+                <textarea asp-for="Description" rows="3" class="form-control"></textarea>
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+        </div>
+    </section>
+
+    <section class="form-section">
+        <h2>Parámetros</h2>
+        <div class="row g-3">
+            <div class="col-md-4">
+                <label asp-for="EstimatedLinesOfCode" class="form-label"></label>
+                <input asp-for="EstimatedLinesOfCode" class="form-control" />
+                <span asp-validation-for="EstimatedLinesOfCode" class="text-danger"></span>
+            </div>
+            <div class="col-md-4">
+                <label asp-for="ComplexityMultiplier" class="form-label"></label>
+                <input asp-for="ComplexityMultiplier" class="form-control" step="0.01" />
+                <span asp-validation-for="ComplexityMultiplier" class="text-danger"></span>
+            </div>
+            <div class="col-md-4">
+                <label asp-for="RiskReservePercent" class="form-label"></label>
+                <input asp-for="RiskReservePercent" class="form-control" step="0.01" />
+                <span asp-validation-for="RiskReservePercent" class="text-danger"></span>
+            </div>
+            <div class="col-md-4">
+                <label asp-for="HourlyRate" class="form-label"></label>
+                <input asp-for="HourlyRate" class="form-control" step="0.01" />
+                <span asp-validation-for="HourlyRate" class="text-danger"></span>
+            </div>
+            <div class="col-md-4">
+                <label asp-for="MonthlyHoursPerPerson" class="form-label"></label>
+                <input asp-for="MonthlyHoursPerPerson" class="form-control" />
+                <span asp-validation-for="MonthlyHoursPerPerson" class="text-danger"></span>
+            </div>
+        </div>
+    </section>
+
+    <div class="actions-row">
+        <button type="submit" class="btn btn-primary">Calcular y guardar</button>
+        <a class="btn btn-link" asp-action="Index">Cancelar</a>
+    </div>
+</form>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

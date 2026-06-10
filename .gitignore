@@ -1,0 +1,34 @@
+# Build results
+bin/
+obj/
+
+# User-specific files
+.vs/
+.vscode/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Logs
+*.log
+
+# Local .NET/NuGet folders
+.dotnet/
+.nuget/
+
+# ASP.NET Core generated files
+*.Development.json.user
+
+# Test results
+TestResults/
+*.trx
+
+# Publish output
+publish/
+*.pubxml.user
+
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini

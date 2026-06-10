@@ -1,0 +1,59 @@
+@model IReadOnlyList<CotizadorProyectos.Models.ProjectEstimate>
+
+@{
+    ViewData["Title"] = "Cotizaciones";
+}
+
+<section class="page-heading">
+    <div>
+        <p class="eyebrow">Sistema de estimación</p>
+        <h1>Cotizaciones de proyectos</h1>
+    </div>
+    <a class="btn btn-primary" asp-action="Create">Nueva cotización</a>
+</section>
+
+@if (Model.Count == 0)
+{
+    <section class="empty-state">
+        <h2>No hay cotizaciones todavía</h2>
+        <p>Creá la primera estimación para calcular esfuerzo, duración, equipo sugerido y costo total.</p>
+        <a class="btn btn-primary" asp-action="Create">Empezar</a>
+    </section>
+}
+else
+{
+    <div class="table-responsive quote-table">
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th>Proyecto</th>
+                    <th>Modo</th>
+                    <th>KLOC</th>
+                    <th>Esfuerzo</th>
+                    <th>Duración</th>
+                    <th>Total</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach (var estimate in Model)
+            {
+                <tr>
+                    <td>
+                        <strong>@estimate.ProjectName</strong>
+                        <span>@estimate.CreatedAt.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</span>
+                    </td>
+                    <td>@estimate.Mode</td>
+                    <td>@estimate.KiloLinesOfCode.ToString("N2")</td>
+                    <td>@estimate.EffortPersonMonths.ToString("N2") PM</td>
+                    <td>@estimate.DurationMonths.ToString("N2") meses</td>
+                    <td>@estimate.TotalCost.ToString("C")</td>
+                    <td class="text-end">
+                        <a class="btn btn-sm btn-outline-secondary" asp-action="Details" asp-route-id="@estimate.Id">Ver</a>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+}

@@ -1,0 +1,55 @@
+@model CotizadorProyectos.Models.ProjectEstimate
+
+@{
+    ViewData["Title"] = "Detalle de cotización";
+}
+
+<section class="page-heading">
+    <div>
+        <p class="eyebrow">Resultado</p>
+        <h1>@Model.ProjectName</h1>
+        <p class="muted">@Model.CreatedAt.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</p>
+    </div>
+    <div class="heading-actions">
+        <a class="btn btn-primary" asp-action="Create">Nueva cotización</a>
+        <a class="btn btn-outline-secondary" asp-action="Index">Historial</a>
+    </div>
+</section>
+
+@if (!string.IsNullOrWhiteSpace(Model.Description))
+{
+    <p class="lead-text">@Model.Description</p>
+}
+
+<section class="metrics-grid">
+    <article>
+        <span>Esfuerzo</span>
+        <strong>@Model.EffortPersonMonths.ToString("N2") PM</strong>
+    </article>
+    <article>
+        <span>Duración</span>
+        <strong>@Model.DurationMonths.ToString("N2") meses</strong>
+    </article>
+    <article>
+        <span>Equipo sugerido</span>
+        <strong>@Model.SuggestedTeamSize.ToString("N2") pers.</strong>
+    </article>
+    <article>
+        <span>Total estimado</span>
+        <strong>@Model.TotalCost.ToString("C")</strong>
+    </article>
+</section>
+
+<section class="detail-table">
+    <h2>Datos usados</h2>
+    <dl>
+        <dt>Modo</dt><dd>@Model.Mode</dd>
+        <dt>KLOC</dt><dd>@Model.KiloLinesOfCode.ToString("N2")</dd>
+        <dt>Líneas estimadas</dt><dd>@Model.EstimatedLinesOfCode.ToString("N0")</dd>
+        <dt>Multiplicador de complejidad</dt><dd>@Model.ComplexityMultiplier.ToString("N2")</dd>
+        <dt>Tarifa por hora</dt><dd>@Model.HourlyRate.ToString("C")</dd>
+        <dt>Horas mensuales</dt><dd>@Model.MonthlyHoursPerPerson.ToString("N0")</dd>
+        <dt>Costo base</dt><dd>@Model.BaseCost.ToString("C")</dd>
+        <dt>Reserva de riesgo</dt><dd>@Model.RiskReserveAmount.ToString("C") (@Model.RiskReservePercent.ToString("N2")%)</dd>
+    </dl>
+</section>
