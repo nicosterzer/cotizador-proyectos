@@ -1,33 +1,20 @@
-IF DB_ID('CotizadorProyectosDb') IS NULL
-BEGIN
-    CREATE DATABASE CotizadorProyectosDb;
-END
-GO
-
-USE CotizadorProyectosDb;
-GO
-
-IF OBJECT_ID('dbo.ProjectEstimates', 'U') IS NULL
-BEGIN
-    CREATE TABLE dbo.ProjectEstimates
-    (
-        Id INT IDENTITY(1,1) NOT NULL CONSTRAINT PK_ProjectEstimates PRIMARY KEY,
-        ProjectName NVARCHAR(160) NOT NULL,
-        Description NVARCHAR(1200) NULL,
-        EstimatedLinesOfCode INT NOT NULL,
-        HourlyRate DECIMAL(18,2) NOT NULL,
-        MonthlyHoursPerPerson INT NOT NULL,
-        ComplexityMultiplier DECIMAL(9,2) NOT NULL,
-        RiskReservePercent DECIMAL(9,2) NOT NULL,
-        Mode INT NOT NULL,
-        CreatedAt DATETIME2 NOT NULL,
-        KiloLinesOfCode DECIMAL(18,2) NOT NULL,
-        EffortPersonMonths DECIMAL(18,2) NOT NULL,
-        DurationMonths DECIMAL(18,2) NOT NULL,
-        SuggestedTeamSize DECIMAL(18,2) NOT NULL,
-        BaseCost DECIMAL(18,2) NOT NULL,
-        RiskReserveAmount DECIMAL(18,2) NOT NULL,
-        TotalCost DECIMAL(18,2) NOT NULL
-    );
-END
-GO
+CREATE TABLE IF NOT EXISTS project_estimates
+(
+    id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    project_name VARCHAR(160) NOT NULL,
+    description VARCHAR(1200) NULL,
+    estimated_lines_of_code INTEGER NOT NULL,
+    hourly_rate NUMERIC(18,2) NOT NULL,
+    monthly_hours_per_person INTEGER NOT NULL,
+    complexity_multiplier NUMERIC(9,2) NOT NULL,
+    risk_reserve_percent NUMERIC(9,2) NOT NULL,
+    mode INTEGER NOT NULL,
+    created_at TIMESTAMP WITH TIME ZONE NOT NULL,
+    kilo_lines_of_code NUMERIC(18,2) NOT NULL,
+    effort_person_months NUMERIC(18,2) NOT NULL,
+    duration_months NUMERIC(18,2) NOT NULL,
+    suggested_team_size NUMERIC(18,2) NOT NULL,
+    base_cost NUMERIC(18,2) NOT NULL,
+    risk_reserve_amount NUMERIC(18,2) NOT NULL,
+    total_cost NUMERIC(18,2) NOT NULL
+);

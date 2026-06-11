@@ -1,0 +1,11 @@
+bin/
+obj/
+.git/
+.vs/
+.vscode/
+.dotnet/
+.nuget/
+*.log
+Dockerfile
+README.md
+estructura-proyecto.html

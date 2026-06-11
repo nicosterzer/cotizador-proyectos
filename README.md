@@ -1,6 +1,6 @@
 # Cotizador de Proyectos
 
-Sistema web para cotizar y estimar proyectos de software usando una version simplificada del modelo COCOMO. Permite cargar los datos principales de un proyecto, calcular esfuerzo, duracion, equipo sugerido y costo estimado, y guardar cada cotizacion en SQL Server.
+Sistema web para cotizar y estimar proyectos de software usando una version simplificada del modelo COCOMO. Permite cargar los datos principales de un proyecto, calcular esfuerzo, duracion, equipo sugerido y costo estimado, y guardar cada cotizacion en PostgreSQL.
 
 ## Caracteristicas
 
@@ -17,15 +17,15 @@ Sistema web para cotizar y estimar proyectos de software usando una version simp
 
 - .NET 10
 - ASP.NET Core MVC
-- SQL Server / SQL Server LocalDB
-- Microsoft.Data.SqlClient
+- PostgreSQL
+- Npgsql
 - Bootstrap
 - Razor Views
 
 ## Requisitos
 
 - .NET SDK 10 o superior.
-- SQL Server LocalDB o una instancia de SQL Server disponible.
+- PostgreSQL local, Neon o una instancia PostgreSQL disponible.
 - Visual Studio, Visual Studio Code o cualquier editor compatible con .NET.
 
 ## Configuracion
@@ -34,21 +34,21 @@ La cadena de conexion se encuentra en `appsettings.json`:
 
 ```json
 "ConnectionStrings": {
-  "DefaultConnection": "Server=(localdb)\\MSSQLLocalDB;Database=CotizadorProyectosDb;Trusted_Connection=True;MultipleActiveResultSets=true;TrustServerCertificate=True"
+"DefaultConnection": "Host=localhost;Port=5432;Database=cotizador_proyectos;Username=postgres;Password=postgres;SSL Mode=Disable"
 }
 ```
 
-Por defecto usa SQL Server LocalDB y la base `CotizadorProyectosDb`.
+Por defecto espera PostgreSQL local y la base `cotizador_proyectos`.
 
-Si queres usar otra instancia de SQL Server, cambia `DefaultConnection`. Ejemplo:
+Si queres usar Neon o Render, configura la variable de entorno `ConnectionStrings__DefaultConnection` en el panel del hosting. Ejemplo:
 
-```json
-"DefaultConnection": "Server=localhost;Database=CotizadorProyectosDb;Trusted_Connection=True;TrustServerCertificate=True"
+```text
+Host=ep-xxxx.us-east-2.aws.neon.tech;Database=neondb;Username=neondb_owner;Password=TU_PASSWORD;SSL Mode=Require;Trust Server Certificate=true
 ```
 
 ## Base de datos
 
-La aplicacion crea automaticamente la base de datos y la tabla `ProjectEstimates` al iniciar.
+La aplicacion crea automaticamente la tabla `project_estimates` al iniciar. La base de datos debe existir previamente, por ejemplo creada desde Neon.
 
 Tambien se incluye un script manual en:
 
@@ -71,6 +71,38 @@ Luego abrir en el navegador:
 ```text
 http://localhost:5298
 ```
+
+## Deploy gratis con Render + Neon
+
+Esta version esta preparada para desplegarse gratis usando:
+
+- Render Free Web Service para hospedar la app.
+- Neon Free Postgres para la base de datos.
+- Dockerfile incluido en la raiz del proyecto.
+
+Pasos:
+
+1. Crear una cuenta en Neon.
+2. Crear un proyecto PostgreSQL gratuito.
+3. Copiar la connection string de Neon en formato compatible con .NET/Npgsql.
+4. Crear una cuenta en Render.
+5. Crear un nuevo Web Service conectado a este repositorio de GitHub.
+6. En Render, seleccionar Docker como runtime.
+7. Agregar una variable de entorno:
+
+```text
+ConnectionStrings__DefaultConnection=Host=...;Database=...;Username=...;Password=...;SSL Mode=Require;Trust Server Certificate=true
+```
+
+8. Deploy.
+
+Render publicara la app en una URL del estilo:
+
+```text
+https://tu-app.onrender.com
+```
+
+En el plan gratuito, Render puede pausar la app cuando no recibe trafico por un rato. La primera visita despues de una pausa puede tardar mas de lo normal.
 
 ## Modelo de estimacion
 
@@ -131,4 +163,4 @@ obj/
 
 ## Autor
 
-Proyecto desarrollado como sistema de cotizacion y estimacion de proyectos con ASP.NET Core y SQL Server.
+Proyecto desarrollado como sistema de cotizacion y estimacion de proyectos con ASP.NET Core y PostgreSQL.
